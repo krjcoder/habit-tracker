@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Journal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <h1 class="brand">Habit Journal</h1>
+    <nav id="nav">
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="habits">Habit Tracker</button>
+      <button data-view="mood">Mood Tracker</button>
+      <button data-view="timer">Timer</button>
+      <button data-view="analytics">Analytics</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+  </aside>
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view active">
+      <h2 id="welcome"></h2>
+      <p id="today-line" class="muted"></p>
+      <blockquote id="quote" class="card quote"></blockquote>
+      <div id="dash-stats" class="stats"></div>
+      <div class="card">
+        <h3>This month</h3>
+        <div class="bar"><span id="month-bar"></span></div>
+        <p id="month-text" class="muted"></p>
+      </div>
+      <div class="card">
+        <h3>Today's habits</h3>
+        <div id="today-list"></div>
+      </div>
+    </section>
+
+    <!-- HABIT TRACKER -->
+    <section id="habits" class="view">
+      <h2>Habit Tracker</h2>
+      <div class="card">
+        <h3 id="form-title">Add a habit</h3>
+        <div class="row">
+          <input id="h-name" placeholder="e.g. Read books" maxlength="60">
+          <select id="h-cat">
+            <option>Health</option>
+            <option>Study</option>
+            <option>Mindset</option>
+            <option>Skills</option>
+            <option>Other</option>
+          </select>
+          <input id="h-icon" value="✅" maxlength="2" title="Icon (emoji)" style="width:60px">
+          <input id="h-color" type="color" value="#9bd3a6" title="Colour">
+          <button id="h-save" class="primary">Add habit</button><button id="h-cancel" hidden>Cancel</button>
+        </div>
+        <p id="h-error" class="error"></p>
+        <ul id="habit-list" class="habit-list"></ul>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <div class="row"><button id="prev">‹</button>
+            <h3 id="month-label"></h3><button id="next">›</button>
+          </div>
+          <input type="month" id="month-pick" title="Jump to month">
+        </div>
+        <div class="scroll">
+          <table id="grid"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOOD TRACKER -->
+    <section id="mood" class="view">
+      <h2>Mood Tracker</h2>
+      <div class="card">
+        <div class="row"><input type="date" id="m-date"><span class="muted">Pick any day</span></div>
+        <div id="mood-options" class="moods"></div>
+        <textarea id="m-note" rows="2" maxlength="200" placeholder="A short note about your day…"></textarea>
+        <div class="row"><button id="m-save" class="primary">Save mood</button><button id="m-delete">Delete
+            entry</button></div>
+      </div>
+      <div class="card">
+        <h3>History</h3>
+        <ul id="mood-history" class="history"></ul>
+      </div>
+    </section>
+
+    <!-- TIMER -->
+    <section id="timer" class="view">
+      <h2>Timer</h2>
+      <div class="card">
+        <div class="row">
+          <select id="t-habit"></select>
+          <select id="t-mode">
+            <option value="up">Stopwatch</option>
+            <option value="down">Countdown</option>
+          </select>
+          <input id="t-mins" type="number" min="1" max="1440" value="25" style="width:90px" title="Countdown minutes">
+          <span class="muted">minutes (countdown only)</span>
+        </div>
+        <div id="t-display" class="clock">00:00:00</div>
+        <div class="row">
+          <button id="t-start" class="primary">Start</button>
+          <button id="t-reset">Reset</button>
+          <button id="t-save">Save session</button>
+          <label><input type="checkbox" id="t-mark" checked> Mark habit done today</label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Today's 24 hours</h3>
+        <canvas id="c-day" style="max-height:320px"></canvas>
+        <ul id="t-list" class="history"></ul>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="view">
+      <h2>Analytics</h2>
+      <div id="an-stats" class="stats"></div>
+      <div class="charts">
+        <div class="card">
+          <h3>Daily completion (this month)</h3><canvas id="c-daily"></canvas>
+        </div>
+        <div class="card">
+          <h3>Weekly progress</h3><canvas id="c-weekly"></canvas>
+        </div>
+        <div class="card">
+          <h3>Last 6 months</h3><canvas id="c-monthly"></canvas>
+        </div>
+        <div class="card">
+          <h3>Mood trend (this month)</h3><canvas id="c-mood"></canvas>
+        </div>
+        <div class="card wide">
+          <h3>Habit performance (this month)</h3><canvas id="c-habits"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="view">
+      <h2>Settings</h2>
+      <div class="card row">
+        <button id="theme-btn">Toggle dark / light mode</button>
+        <button id="csv-btn">Export history (CSV)</button>
+        <button id="reset-btn" class="danger">Reset all data</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
