@@ -344,3 +344,5 @@ $('#reset-btn').onclick = () => {
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => show(b.dataset.view));
 
 applyTheme(); save(); refresh();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
